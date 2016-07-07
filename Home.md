@@ -4,15 +4,15 @@
 
 ## Client
 
- var config = {
-     enabled: true,
-     host: "127.0.0.1",
-     port: 10001,
-     reconnect: true,
-     allowed_ips: [
-         "127.0.0.1"
-     ]
- };
+    var config = {
+        enabled: true,
+        host: "127.0.0.1",
+        port: 10001,
+        reconnect: true,
+        allowed_ips: [
+            "127.0.0.1"
+        ]
+    };
 
     var client = new protocol.Client();
     client.connect(config, function(err) {
@@ -32,18 +32,18 @@
 
 ## Server
 
-`var server = new protocol.Server();`
-`server.createServer(config, function(err) {`
-`    if (err) {`
-`        throw new Error(err);`
-`    } else {`
-`        console.log("Server created");`
-`        server.on("ping", function(socket, callback) {`
-`            func.log("Called ping");`
-`            server.call(socket, "pong", function(err, result) {`
-`                func.log("We go pong!");`
-`            });`
-`            callback(null, true);`
-`        });`
-`    }`
-`});`
+    var server = new protocol.Server();
+    server.createServer(config, function(err) {
+        if (err) {
+            throw new Error(err);
+        } else {
+            console.log("Server created");
+            server.on("ping", function(socket, callback) {
+                func.log("Called ping");
+                server.call(socket, "pong", function(err, result) {
+                    func.log("We go pong!");
+                });
+                callback(null, true);
+            });
+        }
+    });
