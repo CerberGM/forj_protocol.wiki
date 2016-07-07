@@ -11,6 +11,7 @@ This is JSON over tcp/ip protocol client/server for Node.js
         host: "127.0.0.1",
         port: 10001,
         reconnect: true,
+        welcome_message: "Welcome to ForJ server",
         allowed_ips: [
             "127.0.0.1"
         ]
