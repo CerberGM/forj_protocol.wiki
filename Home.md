@@ -4,31 +4,31 @@
 
 ## Client
 
-var config = {
-    enabled: true,
-    host: "127.0.0.1",
-    port: 10001,
-    reconnect: true,
-    allowed_ips: [
-        "127.0.0.1"
-    ]
-};
+    var config = {
+        enabled: true,
+        host: "127.0.0.1",
+        port: 10001,
+        reconnect: true,
+        allowed_ips: [
+            "127.0.0.1"
+        ]
+    };
 
-var client = new protocol.Client();
-client.connect(config, function(err) {
-    client.on("welcome", function(msg) {
-        console.log(msg);
+    var client = new protocol.Client();
+    client.connect(config, function(err) {
+        client.on("welcome", function(msg) {
+            console.log(msg);
+        });
+    
+        client.call("ping", function(err, result) {
+            console.log("Calling ping", err, result);
+        });
+    
+        client.on("pong", function(callback) {
+            console.log("We got pong");
+            callback(null, true);
+        });
     });
-
-    client.call("ping", function(err, result) {
-        console.log("Calling ping", err, result);
-    });
-
-    client.on("pong", function(callback) {
-        console.log("We got pong");
-        callback(null, true);
-    });
-});
 
 ## Server
 
