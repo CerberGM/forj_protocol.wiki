@@ -1,6 +1,6 @@
 # Welcome to the ForJ protocol wiki!
 
-# Exmple
+# Example
 
 ## Client
 
