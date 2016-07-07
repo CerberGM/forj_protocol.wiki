@@ -7,7 +7,6 @@ This is JSON over tcp/ip protocol client/server for Node.js
 ## Client
 
     var config = {
-        enabled: true,
         host: "127.0.0.1",
         port: 10001,
         reconnect: true,
