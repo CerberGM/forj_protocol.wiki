@@ -1,5 +1,7 @@
 # Welcome to the ForJ protocol wiki!
 
+This is JSON over tcp/ip protocol client/server for Node.js
+
 # Example
 
 ## Client
