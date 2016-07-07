@@ -4,15 +4,15 @@
 
 ## Client
 
-    var config = {
-        enabled: true,
-        host: "127.0.0.1",
-        port: 10001,
-        reconnect: true,
-        allowed_ips: [
-            "127.0.0.1"
-        ]
-    };
+ var config = {
+     enabled: true,
+     host: "127.0.0.1",
+     port: 10001,
+     reconnect: true,
+     allowed_ips: [
+         "127.0.0.1"
+     ]
+ };
 
     var client = new protocol.Client();
     client.connect(config, function(err) {
